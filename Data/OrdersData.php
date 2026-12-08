@@ -60,7 +60,7 @@ class OrdersData
             'amount' => !empty($cart) ? $cart->getTaxedAmount( $country ) : 0,
             'amount_without_tax' => !empty($cart) ? $cart->getTotalAmount()  : '',
             'shipping_costs' => Utils::formatNumber( $order->getPostage() ),
-            'shipping_costs_without_tax' => Utils::formatNumber( $order->getPostageTax() ),
+            'shipping_costs_without_tax' => Utils::formatNumber( $order->getUntaxedPostage() ),
             'shipping_number' => null,
             'currency' => $order->getCurrency()->getCode(),
             'voucher_used' => !empty($orderCoupon) ? $orderCoupon->getCode() : null,
